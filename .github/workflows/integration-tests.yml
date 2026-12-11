@@ -16,7 +16,8 @@ jobs:
       matrix:
         include:
           - arch: x86-64
-            runner: ubuntu-latest
+            # Ubuntu 26.04 runners fail to set up apply-seccomp's nested user namespace.
+            runner: ubuntu-24.04
             os: linux
           - arch: arm64
             runner: ubuntu-24.04-arm
@@ -171,7 +172,8 @@ jobs:
       matrix:
         include:
           - arch: x86-64
-            runner: ubuntu-latest
+            # The container uses the host kernel for nested user namespaces.
+            runner: ubuntu-24.04
           - arch: arm64
             runner: ubuntu-24.04-arm
 
